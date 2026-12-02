@@ -1,23 +1,6 @@
 {
-  // // eslint 保存格式化
-  // "eslint.enable": true,
-  // "eslint.run": "onType",
-  // "eslint.options": {
-  // 	"extensions": [
-  // 		".js",
-  // 		".ts",
-  // 		".jsx",
-  // 		".tsx",
-  // 		".vue"
-  // 	]
-  // },
-  // // 编辑器保存格式化
-  // "editor.codeActionsOnSave": {
-  // 	"source.fixAll": true,
-  // 	"source.fixAll.eslint": true
-  // },
-
   "editor.formatOnSave": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "typescript.tsdk": "node_modules/typescript/lib",
   "editor.quickSuggestions": {
     "other": "on",

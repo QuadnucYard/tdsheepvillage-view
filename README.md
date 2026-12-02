@@ -8,12 +8,12 @@
 
 ## 使用了什么技术？
 
-这也是我的一个 Vue 纯前端练习项目，跟进使用了最新的前端开发工具：TypeScript + Vite5 + Vue3.4 + ElementPlus2.5。
+这也是我的一个 Vue 纯前端练习项目，跟进使用了最新的前端开发工具：TypeScript + Vite8 + Vue3.5 + ElementPlus2.14。
 
 使用的功能包括：
 
 - GitHub Actions 自动部署到 Pages。含对部署后刷新路由跳转 404 的处理。
-- Prettier (+ sort-imports) + ESLint TypeScript。基于 husky 和 lint-staged 钩子实现提交时自动格式化。
+- Oxlint + Oxfmt（含 import 排序）。基于 husky 和 lint-staged 钩子实现提交时自动格式化。
 - Markdown 页面（使用 katex 支持 LaTeX 公式）。
 - Vue i18n。
 - Vue JSX。
