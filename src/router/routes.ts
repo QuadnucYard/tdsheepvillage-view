@@ -20,7 +20,7 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/notice.vue"),
       },
       {
-        path: "wiki",
+        path: "wiki/:doc?",
         name: "wiki",
         component: () => import("@/views/wiki.vue"),
       },
