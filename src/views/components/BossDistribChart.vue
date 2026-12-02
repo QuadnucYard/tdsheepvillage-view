@@ -13,15 +13,13 @@
 </template>
 
 <script setup lang="ts">
-import { BarChart, BarSeriesOption } from "echarts/charts";
-import {
-  DatasetComponent,
+import { BarChart } from "echarts/charts";
+import type { BarSeriesOption } from "echarts/charts";
+import { DatasetComponent, GridComponent, LegendComponent, TooltipComponent } from "echarts/components";
+import type {
   DatasetComponentOption,
-  GridComponent,
   GridComponentOption,
-  LegendComponent,
   LegendComponentOption,
-  TooltipComponent,
   TooltipComponentOption,
 } from "echarts/components";
 import * as echarts from "echarts/core";
@@ -29,7 +27,8 @@ import { CanvasRenderer } from "echarts/renderers";
 import * as _ from "lodash-es";
 import VChart from "vue-echarts";
 
-import { GlobalData, MapId } from "@/tdsheep/ado/GlobalData";
+import { GlobalData } from "@/tdsheep/ado/GlobalData";
+import type { MapId } from "@/tdsheep/ado/GlobalData";
 import { tr } from "@/utils/translate";
 
 const props = defineProps<{ mid: MapId }>();

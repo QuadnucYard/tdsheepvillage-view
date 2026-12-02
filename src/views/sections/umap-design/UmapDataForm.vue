@@ -35,7 +35,8 @@
 </template>
 
 <script setup lang="ts">
-import { GlobalData, MapId } from "@/tdsheep/ado/GlobalData";
+import { GlobalData } from "@/tdsheep/ado/GlobalData";
+import type { MapId } from "@/tdsheep/ado/GlobalData";
 import { GameMapData } from "@/tdsheep/command/map";
 import { MonsterManager } from "@/tdsheep/command/unit";
 import { allGameMapOptions } from "@/utils/ui-data";
@@ -45,7 +46,7 @@ import UmapRandomBossTable from "./UmapRandomBossTable.vue";
 import UmapWolfTable from "./UmapWolfTable.vue";
 
 const proto = ref<ValueOf<typeof GlobalData.$_map_Obj>>(GlobalData.$_map_Obj.m0B);
-const mapData = defineModel<GameMapData>("mapData", { default: new GameMapData(GlobalData.$_map_Obj.m0B) });
+const mapData = defineModel<GameMapData>("mapData", { default: () => new GameMapData(GlobalData.$_map_Obj.m0B) });
 
 const form = reactive({
   mid: "m0B" as MapId,

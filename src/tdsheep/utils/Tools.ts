@@ -1,7 +1,5 @@
 import { GlobalDataGetValue } from "../ado/GlobalDataGetValue";
 
-type uint = int;
-
 interface Point {
   x: number;
   y: number;
@@ -100,15 +98,6 @@ export class Tools {
     return null;
   }
 
-  public static formatHtmlText_normal(
-    _str: string,
-    _lineMax: int = 10,
-    _color: uint = 3355443,
-    _font: string = ""
-  ): string {
-    return Tools.formatHtmlText(_str, _color, false, 14, _font, _lineMax);
-  }
-
   public static getSimpleNumStr(_num: int, _char_w: boolean = false): string {
     let _str: string;
     if (_num > 10000) {
@@ -139,7 +128,7 @@ export class Tools {
     return _globalAttName["id_" + _id];
   }
 
-  public static setObjAttributeValue(_data: any, _dataArr: Array, _attName: string): any {
+  public static setObjAttributeValue(_data: any, _dataArr: any[], _attName: string): any {
     for (let i: int = 0; i < _dataArr.length; i++) {
       _data[_dataArr[i][_attName]] = _dataArr[i];
     }
@@ -154,7 +143,7 @@ export class Tools {
     return _obj == null || _obj == undefined ? Boolean(true) : Boolean(false);
   }
 
-  public static isNullForArray(_arr: Array): boolean {
+  public static isNullForArray(_arr: any[]): boolean {
     if (_arr != null) {
       if (_arr.length > 0) {
         return false;
@@ -188,7 +177,7 @@ export class Tools {
   }
 
   public static getRandom(_min: int, _max: int): int {
-    let _temp: int = 0;
+    let _temp: int;
     if (_min == _max) {
       return _min;
     }
@@ -211,17 +200,16 @@ export class Tools {
   }
 
   public static toString(obj: any, _step: int = 0, _isTranslate: boolean = false): string {
-    let i: int = 0;
-    let j: int = 0;
+    let i: int;
+    let j: int;
     let k: any = null;
-    let _regExp: RegExp = null;
     let resultStr: string = "";
     _step++;
     if (obj == null) {
       return "null";
     }
     const type: any = typeof obj;
-    let num: int = 0;
+    let num: int;
     switch (type) {
       case "number":
         return obj.toString() + "";
@@ -246,7 +234,7 @@ export class Tools {
                 resultStr += "\t";
               }
             }
-            resultStr += toString(obj[i], _step);
+            resultStr += Tools.toString(obj[i], _step);
             resultStr += ",";
           }
           if (num > 0) {
@@ -279,7 +267,6 @@ export class Tools {
                 resultStr += "\t";
               }
             }
-            _regExp = /\D/gi;
             if (!isNaN(Number(k.slice(0, 1))) || k.search(/[^a-zA-Z0-9_]/) != -1) {
               resultStr += '"' + k + '":' + Tools.toString(obj[k], _step);
             } else {

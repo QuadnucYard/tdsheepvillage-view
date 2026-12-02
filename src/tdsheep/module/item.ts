@@ -1,5 +1,5 @@
-import type { GemData } from "../command/item";
 import { GemManager } from "../command/item";
+import type { GemData } from "../command/item";
 import { BaseModule } from "./BaseModule";
 
 export class GemItem extends BaseModule {

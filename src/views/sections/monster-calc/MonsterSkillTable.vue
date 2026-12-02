@@ -10,14 +10,18 @@
       <el-table-column type="selection" reverse-selection :width="30" />
       <el-table-column label="KindId" :width="160" header-align="center">
         <template #default="scope">
-          <el-select v-model="scope.row.kindId" style="font-size: small" @change="updateSkillInfo0(scope.row)">
+          <el-select
+            v-model="scope.row.kindId"
+            style="font-size: small"
+            @change="updateSkillInfo0(scope.row as SkillItem)"
+          >
             <el-option v-for="item in skillKindList" :key="item" :label="item" :value="item" />
           </el-select>
         </template>
       </el-table-column>
       <el-table-column label="Id" :width="200" header-align="center">
         <template #default="scope">
-          <el-select v-model="scope.row.id" style="font-size: small" @change="updateSkillInfo(scope.row)">
+          <el-select v-model="scope.row.id" style="font-size: small" @change="updateSkillInfo(scope.row as SkillItem)">
             <el-option v-for="item in skillDict[scope.row.kindId]" :key="item.id" :label="item.id" :value="item.id" />
           </el-select>
         </template>
@@ -31,7 +35,7 @@
             :max="scope.row.levelMax"
             size="small"
             style="width: 80px"
-            @change="updateSkillInfo(scope.row)"
+            @change="updateSkillInfo(scope.row as SkillItem)"
           />
         </template>
       </el-table-column>
@@ -49,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import { ElTable } from "element-plus";
+import type { TableInstance } from "element-plus";
 import * as _ from "lodash-es";
 
 import { GlobalData } from "@/tdsheep/ado/GlobalData";
@@ -60,7 +64,7 @@ const wolf = defineModel<Monster>({ required: true });
 
 const emits = defineEmits<{ change: [] }>();
 
-const skillTableRef = ref<InstanceType<typeof ElTable>>();
+const skillTableRef = ref<TableInstance>();
 
 const skillDict = _.groupBy(GlobalData.$_skillAtt_Obj.monsterSkill, (t) => t.kindId);
 _.each(skillDict, (t, k) => (skillDict[k] = _.sortBy(t, "id")));
@@ -78,7 +82,7 @@ type SkillItem = {
   tags: string;
   skill: MonsterSkill;
 };
-let skills = reactive<SkillItem[]>([]);
+const skills = reactive<SkillItem[]>([]);
 
 watch(
   () => wolf.value.data.id,

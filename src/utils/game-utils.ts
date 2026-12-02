@@ -1,7 +1,8 @@
 import * as _ from "lodash-es";
 import * as math from "mathjs";
 
-import { GlobalData, MonsterId } from "@/tdsheep/ado/GlobalData";
+import { GlobalData } from "@/tdsheep/ado/GlobalData";
+import type { MonsterId } from "@/tdsheep/ado/GlobalData";
 import { GameMapData } from "@/tdsheep/command/map";
 import { MonsterData, MonsterManager } from "@/tdsheep/command/unit";
 

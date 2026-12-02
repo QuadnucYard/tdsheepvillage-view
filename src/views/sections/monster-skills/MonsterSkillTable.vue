@@ -6,7 +6,7 @@
 import { ElTag } from "element-plus";
 import type { Column } from "element-plus";
 import * as _ from "lodash-es";
-import { UnwrapRef } from "vue";
+import type { UnwrapRef } from "vue";
 
 import { GlobalData } from "@/tdsheep/ado/GlobalData";
 import { tr } from "@/utils/translate";

@@ -3,7 +3,7 @@
     <el-table-column prop="key" label="Key" :width="80" align="center" />
     <el-table-column label="Wolf">
       <template #default="scope">
-        <DreamWaveEditor v-model="scope.row.wolf" :wolf-list="wolfList" @change="refreshPopu(scope.row)" />
+        <DreamWaveEditor v-model="scope.row.wolf" :wolf-list="wolfList" @change="refreshPopu(scope.row as TableRow)" />
       </template>
     </el-table-column>
     <el-table-column label="Population" :width="160" align="center">
@@ -14,14 +14,14 @@
           :min="0"
           style="width: 90px"
           :class="{ primary: scope.row.popFixed }"
-          @change="onPopuChanged(scope.row)"
+          @change="onPopuChanged(scope.row as TableRow)"
         />
         <el-button
           :icon="scope.row.popFixed ? Unlock : Lock"
           circle
           size="small"
           class="m-0.5"
-          @click="scope.row.popFixed ? refreshPopu(scope.row, true) : (scope.row.popFixed = true)"
+          @click="scope.row.popFixed ? refreshPopu(scope.row as TableRow, true) : (scope.row.popFixed = true)"
         />
       </template>
     </el-table-column>
@@ -31,7 +31,8 @@
 <script setup lang="ts">
 import { Lock, Unlock } from "@element-plus/icons-vue";
 
-import { GlobalData, MonsterId } from "@/tdsheep/ado/GlobalData";
+import { GlobalData } from "@/tdsheep/ado/GlobalData";
+import type { MonsterId } from "@/tdsheep/ado/GlobalData";
 import { getTotalPop } from "@/utils/game-utils";
 import { tr } from "@/utils/translate";
 import { dreamWaveKeys } from "@/utils/ui-data";
@@ -53,12 +54,13 @@ type TableRow = {
 };
 
 const tableData = defineModel<TableRow[]>({
-  default: dreamWaveKeys.map((k) => ({
-    key: k,
-    wolf: [],
-    popu: 0,
-    popFixed: false,
-  })),
+  default: () =>
+    dreamWaveKeys.map((k) => ({
+      key: k,
+      wolf: [],
+      popu: 0,
+      popFixed: false,
+    })),
 });
 
 const refreshPopu = (row: TableRow, force: boolean = false) => {

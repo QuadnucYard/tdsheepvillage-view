@@ -47,7 +47,7 @@ const isDark = useDark();
 const activeIndex = ref("0");
 const menuItems = pages;
 
-let configUploadDialogRef = ref<InstanceType<typeof ConfigUploadDialog>>();
+const configUploadDialogRef = ref<InstanceType<typeof ConfigUploadDialog>>();
 
 onMounted(() => {
   activeIndex.value = menuItems.indexOf(route.name as string).toString();

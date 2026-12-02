@@ -2,22 +2,22 @@
   <div>
     <el-table ref="skillTableRef" :data="tableData" stripe border table-layout="auto" style="font-size: small">
       <el-table-column label="Skill" header-align="center">
-        <template #default="scope: { row: SkillItem }">
-          <tower-skill-item v-model="scope.row.data" v-model:tower="tower" />
+        <template #default="scope">
+          <tower-skill-item v-model="(scope.row as SkillItem).data" v-model:tower="tower" />
         </template>
       </el-table-column>
       <el-table-column label="Level" header-align="center" :width="130">
-        <template #default="scope: { row: SkillItem }">
+        <template #default="scope">
           <el-input-number
-            v-if="tower.skills[scope.row.data.kindId]"
-            v-model="tower.skills[scope.row.data.kindId].level"
+            v-if="tower.skills[(scope.row as SkillItem).data.kindId]"
+            v-model="tower.skills[(scope.row as SkillItem).data.kindId].level"
             style="width: 120px"
           />
         </template>
       </el-table-column>
       <el-table-column label="Info" header-align="center">
-        <template #default="scope: { row: SkillItem }">
-          {{ tower.skills[scope.row.data.kindId]?.skillInfo }}
+        <template #default="scope">
+          {{ tower.skills[(scope.row as SkillItem).data.kindId]?.skillInfo }}
         </template>
       </el-table-column>
       <el-table-column label="操作" :width="100" align="center">
@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { ElTable } from "element-plus";
+import type { TableInstance } from "element-plus";
 
 import { Tower } from "@/tdsheep/module/unit/Tower";
 
@@ -43,7 +43,7 @@ type SkillItem = { data: { kindId: string; params: (number | string)[] } };
 
 const tableData = reactive<SkillItem[]>([]);
 
-const skillTableRef = ref<InstanceType<typeof ElTable>>();
+const skillTableRef = ref<TableInstance>();
 
 const addRow = () => {
   tableData.push({ data: { kindId: "", params: [] } });

@@ -22,7 +22,7 @@ const handleConfirm = () => {
     const data = JSON.parse(state.data);
     state.resolve?.(data);
     close();
-  } catch (e) {
+  } catch {
     ElMessage.error("JSON格式不合法！");
   }
 };

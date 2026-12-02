@@ -1,7 +1,7 @@
 import { GlobalData } from "../../ado/GlobalData";
 import { GlobalDataGetValue } from "../../ado/GlobalDataGetValue";
-import type { MonsterData } from "../../command/unit";
 import { MonsterManager } from "../../command/unit";
+import type { MonsterData } from "../../command/unit";
 import { GameMap } from "../map/GameMap";
 import { MonsterSkill } from "../skill";
 import { BaseUnit } from "./BaseUnit";
@@ -94,10 +94,8 @@ export class Monster extends BaseUnit {
   }
 
   getSkillById(_skillId: string) {
-    let k = undefined;
-    let _skill = null;
-    for (k in this.skills) {
-      _skill = this.skills[k];
+    for (const k in this.skills) {
+      const _skill = this.skills[k];
       if (_skill.data.id == _skillId) {
         return _skill;
       }
@@ -119,13 +117,12 @@ export class Monster extends BaseUnit {
   }
 
   getSkillScore(_skillId: string, _skillLevel: number): number {
-    let _grade = null;
     const _powerObj = GlobalData.$_skill_grade_score as { [k: string]: { [k: string]: number } };
     const _index = _skillId.indexOf("_");
     if (_skillId.indexOf("_") == -1) {
       return 1;
     }
-    _grade = _skillId.slice(_index + 1, _skillId.length);
+    const _grade = _skillId.slice(_index + 1, _skillId.length);
     if (_powerObj[_grade]) {
       if (_powerObj[_grade][String(_skillLevel)]) {
         return _powerObj[_grade][String(_skillLevel)];

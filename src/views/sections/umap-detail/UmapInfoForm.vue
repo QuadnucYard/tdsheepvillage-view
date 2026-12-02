@@ -79,7 +79,7 @@ const form = useRouteQuery({
 });
 
 const mapDataObject = computed(() => GlobalData.$_map_Obj[form.mid]);
-const mapData = defineModel<GameMapData>("mapData", { default: GameMap.getMapData("m1") });
+const mapData = defineModel<GameMapData>("mapData", { default: () => GameMap.getMapData("m1") });
 // const mapData = computed(() => GameMap.getMapData(form.mid));
 const mapData2 = computed(() => (form.mid2 === "" ? mapData.value : GameMap.getMapData(form.mid2)));
 const mapMonsterData = computed(() => mapData.value.monsterList.map((t) => MonsterManager.getOnlyExample().getData(t)));
@@ -91,7 +91,7 @@ watchEffect(() => {
 
 const formatWolfTag = (wp: [number, MonsterId][]) => {
   return wp.map((item) => {
-    let _wolf = GlobalData.$_wolfAtt_Obj[item[1]];
+    const _wolf = GlobalData.$_wolfAtt_Obj[item[1]];
     return {
       id: item[1],
       prob: item[0],
@@ -104,7 +104,7 @@ const formatWolfTag = (wp: [number, MonsterId][]) => {
 const formatRndBossTag = (rb: [number, MonsterId, string][]) => {
   if (!rb) return [];
   return rb.map((item) => {
-    let _wolf = GlobalData.$_wolfAtt_Obj[item[1]];
+    const _wolf = GlobalData.$_wolfAtt_Obj[item[1]];
     return {
       id: item[1],
       prob: item[0],

@@ -35,6 +35,7 @@ function parseSysConfig(data: SysConfig) {
 
   const x2js = new X2JS();
   const _pvp = data["camp_system_simple"];
+  const _system = data["system_simple"];
 
   const parseMapId = (s: string) => parseInt(/(?<=m).+(?=[A-Z]*)/.exec(isAlpha(s[s.length - 1]) ? s : s + "A")![0], 36);
   const sortedIds = Object.keys(data.umaps).sort((k1, k2) =>
@@ -45,6 +46,9 @@ function parseSysConfig(data: SysConfig) {
   const skills = addObjAttribute_type_id(data.skill);
   const globalData = {
     $_global_language_str: x2js.xml2dom(lang),
+    $_global_dataProfile_txt: null as Document | null,
+    $_rare_item_coin: _system["rare_item_coin"],
+    $_rare_item_invite_score: _system["rare_item_invite_score"],
     $_global_properties: addObjAttribute_type_id(data.properties),
     $_skillAtt_Obj: skills,
     $_skillPackage_Obj: data.skill_package,

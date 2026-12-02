@@ -1,5 +1,5 @@
-import type { BulletData } from "../../command/unit";
 import { BulletManager, TrapData } from "../../command/unit";
+import type { BulletData } from "../../command/unit";
 import { BaseUnit } from "./BaseUnit";
 
 export class Bullet extends BaseUnit {

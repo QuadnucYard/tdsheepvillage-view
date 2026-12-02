@@ -2,8 +2,8 @@ import { formatHtml } from "@/utils/format";
 
 import { GlobalData } from "../../ado/GlobalData";
 import { TowerSkillData } from "../../command/skill";
-import type { TowerData } from "../../command/unit";
 import { TowerManager } from "../../command/unit";
+import type { TowerData } from "../../command/unit";
 import type { GemItem } from "../item";
 import { ChangeBulletSkill, ChangeDamageSkill, ChangeRangeSkill, ChangeRateSkill, TowerSkill } from "../skill";
 import { SkillsPackage } from "../skill-package";
@@ -155,7 +155,7 @@ export class Tower extends BaseBuilding {
   }
 
   damage(_level = -1) {
-    let _damage = 0;
+    let _damage: number;
     if (_level == -1) {
       _level = this.level;
     }
@@ -182,7 +182,7 @@ export class Tower extends BaseBuilding {
   }
 
   get range() {
-    let _range = 0;
+    let _range: number;
     if (this.skills[TowerSkillData.KIND_CHANGE_RANGE] instanceof ChangeRangeSkill) {
       const _crs = this.skills[TowerSkillData.KIND_CHANGE_RANGE] as ChangeRangeSkill;
       if (_crs.isChangeBase()) {
@@ -202,7 +202,7 @@ export class Tower extends BaseBuilding {
   }
 
   get rate() {
-    let _rate = 0;
+    let _rate: number;
     if (this.skills[TowerSkillData.KIND_CHANGE_RATE] instanceof ChangeRateSkill) {
       const _crs = this.skills[TowerSkillData.KIND_CHANGE_RATE] as ChangeRateSkill;
       if (_crs.isChangeBase()) {
@@ -227,9 +227,8 @@ export class Tower extends BaseBuilding {
   }
 
   getBulletId() {
-    let _changeBulletSkill = null;
     if (this.skills[TowerSkillData.KIND_CHANGE_BULLET] instanceof ChangeBulletSkill) {
-      _changeBulletSkill = this.skills[TowerSkillData.KIND_CHANGE_BULLET] as ChangeBulletSkill;
+      const _changeBulletSkill = this.skills[TowerSkillData.KIND_CHANGE_BULLET] as ChangeBulletSkill;
       return _changeBulletSkill.bulletId;
     }
     return this.towerData.bulletId;

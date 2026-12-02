@@ -11,9 +11,7 @@
         :disable-transitions="false"
         @close="handleClose(tag)"
       >
-        <ruby>
-          {{ tag.value }} <rt>{{ tag.id }}</rt>
-        </ruby>
+        <ruby> {{ tag.value }} <rt>{{ tag.id }}</rt> </ruby>
       </el-tag>
       <template v-if="inputVisible">
         <el-select
@@ -44,7 +42,7 @@
 <script setup lang="ts">
 import { ElSelect } from "element-plus";
 
-import { MonsterId } from "@/tdsheep/ado/GlobalData";
+import type { MonsterId } from "@/tdsheep/ado/GlobalData";
 
 const props = defineProps<{ wolfList: WolfItem[] }>();
 const modelValue = defineModel<WolfItem[]>();

@@ -11,7 +11,7 @@
         <el-input v-if="typeof p === 'string'" v-model="modelValue.params[i]" size="small" style="width: 100px" />
         <el-input-number
           v-if="typeof p === 'number'"
-          v-model="modelValue.params[i]"
+          v-model="modelValue.params[i] as number"
           size="small"
           controls-position="right"
           :step="getStep(p)"

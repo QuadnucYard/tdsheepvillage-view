@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { MapId } from "@/tdsheep/ado/GlobalData";
+import type { MapId } from "@/tdsheep/ado/GlobalData";
 import { GameMapData } from "@/tdsheep/command/map";
 import BossDistribChart from "@/views/components/BossDistribChart.vue";
 import WaveDistribChart from "@/views/components/WaveDistribChart.vue";

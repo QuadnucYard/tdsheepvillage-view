@@ -55,7 +55,8 @@
 </template>
 
 <script setup lang="ts">
-import { GlobalData, TowerId } from "@/tdsheep/ado/GlobalData";
+import { GlobalData } from "@/tdsheep/ado/GlobalData";
+import type { TowerId } from "@/tdsheep/ado/GlobalData";
 import { TowerData } from "@/tdsheep/command/unit";
 import { Tower } from "@/tdsheep/module/unit/Tower";
 import { getStep } from "@/utils";

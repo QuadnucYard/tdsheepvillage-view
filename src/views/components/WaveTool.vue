@@ -105,12 +105,13 @@ const resetReservation = () => {
 };
 
 const onGenerateWave = () => {
-  let result = generateWave(props.mapData, form.reservation);
+  const result = generateWave(props.mapData, form.reservation);
   if (!result) {
     ElMessage.error("预留量不合法，请重新输入！");
     return;
   }
-  let { mlist, clist } = result;
+  let { mlist } = result;
+  const { clist } = result;
   if (form.extra) mlist = _.shuffle(mlist.concat(form.extra.split(",").map((s) => MonsterManager.get(s.trim()))));
   form.resultRaw = JSON.stringify(mlist.map((t) => t.id));
   form.result = mlist.map((t) => tr(t.id)).join(", ");

@@ -5,8 +5,10 @@
 </template>
 
 <script setup lang="ts">
-import { BarChart, BarSeriesOption } from "echarts/charts";
-import { GridComponent, GridComponentOption, TitleComponent, TooltipComponent } from "echarts/components";
+import { BarChart } from "echarts/charts";
+import type { BarSeriesOption } from "echarts/charts";
+import { GridComponent, TitleComponent, TooltipComponent } from "echarts/components";
+import type { GridComponentOption } from "echarts/components";
 import * as echarts from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
 

@@ -90,7 +90,7 @@ const calcAccumulative = computed(() => {
   let gold = 0;
   let exp = 0;
   for (let i = 1; i <= form.score; i++) {
-    let level = Math.sqrt(mapData.value.hardA + mapData.value.hardB * i);
+    const level = Math.sqrt(mapData.value.hardA + mapData.value.hardB * i);
     gold += calcPKGold(level, getWavePopu(form.mid, i));
     exp += getWaveExp(i);
   }

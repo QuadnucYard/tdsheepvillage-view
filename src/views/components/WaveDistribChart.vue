@@ -6,16 +6,10 @@
 </template>
 
 <script setup lang="ts">
-import { BarChart, BarSeriesOption, LineChart, LineSeriesOption } from "echarts/charts";
-import {
-  GridComponent,
-  GridComponentOption,
-  TitleComponent,
-  TitleComponentOption,
-  ToolboxComponent,
-  TooltipComponent,
-  TooltipComponentOption,
-} from "echarts/components";
+import { BarChart, LineChart } from "echarts/charts";
+import type { BarSeriesOption, LineSeriesOption } from "echarts/charts";
+import { GridComponent, TitleComponent, ToolboxComponent, TooltipComponent } from "echarts/components";
+import type { GridComponentOption, TitleComponentOption, TooltipComponentOption } from "echarts/components";
 import * as echarts from "echarts/core";
 import { UniversalTransition } from "echarts/features";
 import { CanvasRenderer } from "echarts/renderers";

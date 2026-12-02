@@ -43,7 +43,7 @@ const handleImport = async () => {
     const data = await dialogImport.open();
     tableRef.value?.importData(data);
     ElMessage.success("成功导入数据");
-  } catch (e) {
+  } catch {
     ElMessage.error("导入格式错误！");
   }
 };

@@ -67,9 +67,9 @@ const groupFilters = ["前线", "随机Boss", "Boss", "噩梦Boss", "大本营"]
 const allMonsters = _.map(GlobalData.$_wolfAtt_Obj, (t, k) => k)
   .sort()
   .map((t) => {
-    let _wolf = new Monster(t, 0, 0);
+    const _wolf = new Monster(t, 0, 0);
     _wolf.initSkills();
-    let _md = _wolf.monsterData;
+    const _md = _wolf.monsterData;
     return {
       id: t,
       data: _md,

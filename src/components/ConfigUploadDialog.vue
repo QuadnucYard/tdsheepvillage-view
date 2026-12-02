@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="上传文件" v-model="dialogVisible" width="30%" @close="resetDialog">
+  <el-dialog v-model="dialogVisible" title="上传文件" width="30%" @close="resetDialog">
     <div>
       <el-button @click="clearDataCache()">清除缓存</el-button>
     </div>
@@ -20,10 +20,12 @@
     <div>
       <el-checkbox v-model="isMerge" label="合并数据" size="large" />
     </div>
-    <div slot="footer" class="dialog-footer">
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" @click="submitUpload">确定</el-button>
-    </div>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="submitUpload">确定</el-button>
+      </div>
+    </template>
   </el-dialog>
 </template>
 
@@ -31,7 +33,7 @@
 import { ElMessage, genFileId } from "element-plus";
 import type { UploadInstance, UploadProps, UploadRawFile, UploadUserFile } from "element-plus";
 
-import { GlobalData, clearDataCache, updateSysConfig, updateSysConfigMerged } from "@/tdsheep/ado/GlobalData";
+import { clearDataCache, updateSysConfig, updateSysConfigMerged } from "@/tdsheep/ado/GlobalData";
 
 const dialogVisible = ref(false);
 

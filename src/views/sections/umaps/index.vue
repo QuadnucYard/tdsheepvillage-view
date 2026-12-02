@@ -49,13 +49,14 @@
 <script setup lang="ts">
 import * as _ from "lodash-es";
 
-import { GlobalData, MapId } from "@/tdsheep/ado/GlobalData";
+import { GlobalData } from "@/tdsheep/ado/GlobalData";
+import type { MapId } from "@/tdsheep/ado/GlobalData";
 import { MonsterManager } from "@/tdsheep/command/unit";
 
 const allGameMaps = _.map(GlobalData.$_map_Obj, (t, k) => _.extend(t, { id: k }));
 
 const sortByNeedLevel = (a: { need_lev?: number }, b: { need_lev?: number }) => {
-  let l1 = a.need_lev || 0,
+  const l1 = a.need_lev || 0,
     l2 = b.need_lev || 0;
   return l1 - l2;
 };

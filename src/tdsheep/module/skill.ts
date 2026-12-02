@@ -186,21 +186,7 @@ export class AoeAttackSkill extends TowerSkill {
   }
 
   get radiiInfo() {
-    let _info = null;
-    const _radii = this.radii;
-    return _radii.toString();
-    if (_radii <= 400) {
-      _info = GlobalDataGetValue.getLanguageStr(3510);
-    } else if (_radii <= 550) {
-      _info = GlobalDataGetValue.getLanguageStr(3511);
-    } else if (_radii <= 700) {
-      _info = GlobalDataGetValue.getLanguageStr(3512);
-    } else if (_radii <= 950) {
-      _info = GlobalDataGetValue.getLanguageStr(3513);
-    } else {
-      _info = GlobalDataGetValue.getLanguageStr(3514);
-    }
-    return _info;
+    return this.radii.toString();
   }
 }
 
@@ -285,21 +271,7 @@ export class BeatBackSkill extends TowerSkill {
   }
 
   get distanceInfo() {
-    let _info = null;
-    const _distance = this.beatBackDistance;
-    return _distance.toString();
-    if (_distance < 100) {
-      _info = GlobalDataGetValue.getLanguageStr(3505);
-    } else if (_distance < 250) {
-      _info = GlobalDataGetValue.getLanguageStr(3506);
-    } else if (_distance < 450) {
-      _info = GlobalDataGetValue.getLanguageStr(3507);
-    } else if (_distance < 700) {
-      _info = GlobalDataGetValue.getLanguageStr(3508);
-    } else {
-      _info = GlobalDataGetValue.getLanguageStr(3509);
-    }
-    return _info;
+    return this.beatBackDistance.toString();
   }
 }
 
@@ -334,7 +306,7 @@ export class BounceAttackSkill extends TowerSkill {
   }
 
   get attackInfo() {
-    let _info = null;
+    let _info: string;
     if (this.tower?.newBullet().bulletData.hitEffectId == EffectData.KIND_LIGHTNING) {
       _info = GlobalDataGetValue.getLanguageStr(3516);
     } else {
@@ -629,7 +601,7 @@ export class GuidedBulletSkill extends TowerSkill {
   }
 
   get guideInfo() {
-    let _info = null;
+    let _info: string;
     const _guideRatio = this.guideRatio;
     if (_guideRatio < 0.1) {
       _info = GlobalDataGetValue.getLanguageStr(3500);
@@ -1024,15 +996,12 @@ export class MonsterSkill extends BaseSkill {
   }
 
   getConflictStr() {
-    let _conflictList = null;
-    let i = 0;
-    let j = 0;
     const _conflict = GlobalData.$_conflict_skill_kind;
     let _str = "";
-    for (i = 0; i < _conflict.length; i++) {
-      _conflictList = _conflict[i];
+    for (let i = 0; i < _conflict.length; i++) {
+      const _conflictList = _conflict[i];
       if (_conflictList.indexOf(this.data.kindId) != -1) {
-        for (j = 0; j < _conflictList.length; j++) {
+        for (let j = 0; j < _conflictList.length; j++) {
           if (_conflictList[j] != this.data.kindId) {
             _str += MonsterSkill.getKindName(_conflictList[j]);
             _str += GlobalDataGetValue.getLanguageStr(2406);
@@ -1077,10 +1046,9 @@ export class MonsterSkill extends BaseSkill {
     }
     const _spendObj = GlobalData.$_skill_lvup_spend;
     const _grade = this.grade as keyof typeof _spendObj;
-    if (_spendObj[_grade]) {
-      if (_spendObj[_grade][String(_level) as keyof (typeof _spendObj)["A"]]) {
-        return _spendObj[_grade][String(_level) as keyof (typeof _spendObj)["A"]];
-      }
+    const _gradeSpend = _spendObj[_grade] as { [level: string]: any } | undefined;
+    if (_gradeSpend?.[String(_level)]) {
+      return _gradeSpend[String(_level)];
     }
     return null;
   }
@@ -1231,14 +1199,13 @@ export class MonsterEventSkill extends MonsterSkill {
   }
 
   getTagEventType(_level = -1) {
-    let i = 0;
     if (_level < 0) {
       _level = this.level;
     }
     let _tag = "";
     const _eventType = this.eventType(_level);
     if (_eventType.length != 4) {
-      for (i = 0; i < _eventType.length; i++) {
+      for (let i = 0; i < _eventType.length; i++) {
         if (_eventType[i] == MonsterSkillData.EVENT_RED) {
           _tag += GlobalDataGetValue.getLanguageStr(2402) + GlobalDataGetValue.getLanguageStr(2406);
         } else if (_eventType[i] == MonsterSkillData.EVENT_YELLOW) {
@@ -1522,10 +1489,9 @@ export class ReincarnateSkill extends MonsterSkill {
   }
 
   monsterName(_level = -1) {
-    let i = 0;
     const _list = this.monsterIdList(_level);
     let _str = "";
-    for (i = 0; i < _list.length; i++) {
+    for (let i = 0; i < _list.length; i++) {
       _str += MonsterManager.getOnlyExample().getData(_list[i]).name;
       _str += GlobalDataGetValue.getLanguageStr(2406);
     }
