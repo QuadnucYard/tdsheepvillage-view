@@ -13,10 +13,9 @@ import Components from "unplugin-vue-components/vite";
 import Markdown from "unplugin-vue-markdown/vite";
 import { type ConfigEnv, defineConfig, loadEnv } from "vite";
 import circleDependency from "vite-plugin-circular-dependency";
-import viteCompression from "vite-plugin-compression";
+import { compression } from "vite-plugin-compression2";
 
-
-const pathSrc = path.resolve(__dirname, "src");
+const pathSrc = path.resolve(import.meta.dirname, "src");
 
 // https://vitejs.dev/config/
 export default ({ mode }: ConfigEnv) =>
@@ -24,7 +23,7 @@ export default ({ mode }: ConfigEnv) =>
     base: loadEnv(mode, process.cwd()).VITE_BASE_URL,
     resolve: {
       alias: {
-        "@": path.join(__dirname, "./src"),
+        "@": path.join(import.meta.dirname, "./src"),
         "~/": `${pathSrc}/`,
       },
     },
@@ -34,7 +33,7 @@ export default ({ mode }: ConfigEnv) =>
       },
     },
     plugins: [
-      viteCompression(),
+      compression(),
 
       Vue({
         include: [/\.vue$/, /\.md$/], // <-- allows Vue to compile Markdown files
@@ -73,7 +72,6 @@ export default ({ mode }: ConfigEnv) =>
         ],
 
         dts: "src/auto-imports.d.ts",
-        eslintrc: { enabled: true },
       }),
 
       Components({
@@ -94,6 +92,7 @@ export default ({ mode }: ConfigEnv) =>
       //Inspect(),
     ],
     build: {
+      chunkSizeWarningLimit: 700,
       rollupOptions: {
         output: {
           chunkFileNames: "static/js/[name]-[hash].js",
@@ -112,7 +111,6 @@ export default ({ mode }: ConfigEnv) =>
               // if (m) return m[1];
               return "index";
             }
-            console.log("other", id);
           },
         },
       },
